@@ -29,7 +29,6 @@ class MedicalCase extends Model
         return $this->identity_verified
             && $this->physical_exam_done
             && $this->blood_test_done
-            && $this->xray_done
-            && $this->doctor_reviewed;
+            && $this->xray_done;
     }
 }

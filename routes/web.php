@@ -1,10 +1,10 @@
 <?php
-
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\TestResultController;
 use App\Http\Controllers\CertificateController;
+use App\Http\Controllers\CertificateVerificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ClinicController;
 use App\Http\Controllers\DashboardController;
@@ -15,14 +15,19 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/certificates/verify/{code}', [CertificateVerificationController::class, 'show'])
+    ->name('certificates.verify');
+
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
-
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/certificates/{certificate}/download', [CertificateController::class, 'download'])
+        ->name('certificates.download');
 
     Route::middleware('permission:patient.view,patient.edit')->group(function () {
         Route::resource('patients', PatientController::class)->only(['index', 'create', 'store', 'show']);
@@ -30,27 +35,23 @@ Route::middleware('auth')->group(function () {
         Route::patch('/appointments/{appointment}/check-in', [AppointmentController::class, 'checkIn'])->name('appointments.check-in');
         Route::post('/medical-cases/{medicalCase}/notes', [MedicalCaseNoteController::class, 'store'])->name('medical-case-notes.store');
     });
-
     Route::middleware('permission:medical.enter')->group(function () {
         Route::get('/test-results', [TestResultController::class, 'index'])->name('test-results.index');
         Route::get('/test-results/{appointment}/create', [TestResultController::class, 'create'])->name('test-results.create');
         Route::post('/test-results/{appointment}', [TestResultController::class, 'store'])->name('test-results.store');
     });
-
     Route::middleware('permission:medical.review')->group(function () {
         Route::get('/certificates', [CertificateController::class, 'index'])->name('certificates.index');
         Route::post('/certificates/{testResult}', [CertificateController::class, 'store'])->name('certificates.store');
+        Route::post('/certificates/{certificate}/revoke', [CertificateController::class, 'revoke'])->name('certificates.revoke');
     });
-
     Route::middleware('permission:user.manage')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])->name('users.status');
     });
-
     Route::middleware('permission:clinic.approve')->group(function () {
         Route::get('/clinics', [ClinicController::class, 'index'])->name('clinics.index');
         Route::patch('/clinics/{clinic}/status', [ClinicController::class, 'updateStatus'])->name('clinics.status');
     });
 });
-
 require __DIR__.'/auth.php';

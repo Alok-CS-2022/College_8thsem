@@ -47,16 +47,15 @@
                                         <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-800">Normal</span>
                                     @endif
                                 </td>
-                                <td class="px-4 py-2 space-x-2">
-                                    <form method="POST" action="{{ route("certificates.store", $result->id) }}" class="inline">
+                                <td class="px-4 py-2">
+                                    <form method="POST" action="{{ route("certificates.store", $result->id) }}" class="space-y-2">
                                         @csrf
-                                        <input type="hidden" name="status" value="fit">
-                                        <button type="submit" class="px-3 py-1 bg-green-600 text-white rounded text-xs hover:bg-green-700">Approve (Fit)</button>
-                                    </form>
-                                    <form method="POST" action="{{ route("certificates.store", $result->id) }}" class="inline">
-                                        @csrf
-                                        <input type="hidden" name="status" value="unfit">
-                                        <button type="submit" class="px-3 py-1 bg-red-600 text-white rounded text-xs hover:bg-red-700">Reject (Unfit)</button>
+                                        <textarea name="reason" rows="2" class="block w-full rounded border-gray-300 text-xs" placeholder="Reason (required for reject / further exam)"></textarea>
+                                        <div class="flex gap-2">
+                                            <button type="submit" name="status" value="fit" class="px-3 py-1 bg-green-600 text-white rounded text-xs hover:bg-green-700">Approve (Fit)</button>
+                                            <button type="submit" name="status" value="unfit" class="px-3 py-1 bg-red-600 text-white rounded text-xs hover:bg-red-700">Reject (Unfit)</button>
+                                            <button type="submit" name="status" value="requires_review" class="px-3 py-1 bg-yellow-600 text-white rounded text-xs hover:bg-yellow-700">Further Exam Required</button>
+                                        </div>
                                     </form>
                                 </td>
                             </tr>
@@ -74,6 +73,7 @@
                         <tr>
                             <th class="px-4 py-2 text-left">Patient</th>
                             <th class="px-4 py-2 text-left">Status</th>
+                            <th class="px-4 py-2 text-left">Reason</th>
                             <th class="px-4 py-2 text-left">Issue Date</th>
                             <th class="px-4 py-2 text-left">Expiry Date</th>
                             <th class="px-4 py-2 text-left">PDF</th>
@@ -84,22 +84,23 @@
                             <tr>
                                 <td class="px-4 py-2">{{ $cert->patient->full_name }}</td>
                                 <td class="px-4 py-2">
-                                    <span class="px-2 py-1 text-xs rounded {{ $cert->status === "fit" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800" }}">
-                                        {{ ucfirst($cert->status) }}
+                                    <span class="px-2 py-1 text-xs rounded {{ $cert->status === "fit" ? "bg-green-100 text-green-800" : ($cert->status === "unfit" ? "bg-red-100 text-red-800" : "bg-yellow-100 text-yellow-800") }}">
+                                        {{ ucfirst(str_replace('_', ' ', $cert->status)) }}
                                     </span>
                                 </td>
+                                <td class="px-4 py-2 text-xs text-gray-600">{{ $cert->reason ?? "—" }}</td>
                                 <td class="px-4 py-2">{{ $cert->issue_date }}</td>
                                 <td class="px-4 py-2">{{ $cert->expiry_date }}</td>
                                 <td class="px-4 py-2">
                                     @if ($cert->pdf_path)
                                         <a href="{{ asset('storage/' . $cert->pdf_path) }}" target="_blank" class="text-blue-600 underline text-xs">Download</a>
                                     @else
-                                        <span class="text-xs text-gray-400">Generating...</span>
+                                        <span class="text-xs text-gray-400">{{ $cert->status === 'fit' ? 'Generating...' : 'N/A' }}</span>
                                     @endif
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="px-4 py-4 text-gray-500">No certificates issued yet.</td></tr>
+                            <tr><td colspan="6" class="px-4 py-4 text-gray-500">No certificates issued yet.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
