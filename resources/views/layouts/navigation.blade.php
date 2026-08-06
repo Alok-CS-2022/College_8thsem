@@ -29,6 +29,7 @@
                     @endif
                     @if ($user->hasPermission('user.manage'))
                         <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">Users</x-nav-link>
+                        <x-nav-link :href="route('roles.index')" :active="request()->routeIs('roles.*')">Roles</x-nav-link>
                         <x-nav-link :href="route('audit-logs.index')" :active="request()->routeIs('audit-logs.*')">Audit Log</x-nav-link>
                     @endif
                     @if ($user->hasPermission('clinic.approve'))
@@ -92,6 +93,7 @@
             @endif
             @if ($user->hasPermission('user.manage'))
                 <x-responsive-nav-link :href="route('users.index')">Users</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('roles.index')">Roles</x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('audit-logs.index')">Audit Log</x-responsive-nav-link>
             @endif
             @if ($user->hasPermission('clinic.approve'))

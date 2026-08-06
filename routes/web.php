@@ -10,6 +10,7 @@ use App\Http\Controllers\ClinicController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MedicalCaseNoteController;
 use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
@@ -45,6 +46,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])->name('users.status');
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+        Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
+        Route::patch('/roles/{role}/permissions', [RoleController::class, 'updatePermissions'])->name('roles.permissions');
     });
     Route::middleware('permission:clinic.approve')->group(function () {
         Route::get('/clinics', [ClinicController::class, 'index'])->name('clinics.index');
