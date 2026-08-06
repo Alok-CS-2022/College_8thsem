@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use App\Models\Clinic;
 use Illuminate\Http\Request;
 
@@ -20,7 +21,14 @@ class ClinicController extends Controller
             'status' => 'required|in:submitted,under_review,approved,active,suspended,revoked',
         ]);
 
+        $oldStatus = $clinic->status;
+
         $clinic->update(['status' => $request->status]);
+
+        AuditLog::record('clinic.status_change', $clinic,
+            ['status' => $oldStatus],
+            ['status' => $request->status]
+        );
 
         return back()->with('success', "Updated {$clinic->name}'s status to {$request->status}.");
     }

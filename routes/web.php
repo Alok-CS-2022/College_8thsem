@@ -9,15 +9,13 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ClinicController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MedicalCaseNoteController;
+use App\Http\Controllers\AuditLogController;
 use Illuminate\Support\Facades\Route;
-
 Route::get('/', function () {
     return view('welcome');
 });
-
 Route::get('/certificates/verify/{code}', [CertificateVerificationController::class, 'show'])
     ->name('certificates.verify');
-
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
@@ -25,10 +23,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
     Route::get('/certificates/{certificate}/download', [CertificateController::class, 'download'])
         ->name('certificates.download');
-
     Route::middleware('permission:patient.view,patient.edit')->group(function () {
         Route::resource('patients', PatientController::class)->only(['index', 'create', 'store', 'show']);
         Route::resource('appointments', AppointmentController::class)->only(['index', 'create', 'store']);
@@ -48,6 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('permission:user.manage')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])->name('users.status');
+        Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
     });
     Route::middleware('permission:clinic.approve')->group(function () {
         Route::get('/clinics', [ClinicController::class, 'index'])->name('clinics.index');

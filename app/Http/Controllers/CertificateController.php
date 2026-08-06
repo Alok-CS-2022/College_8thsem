@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 use App\Jobs\GenerateCertificatePdf;
+use App\Models\AuditLog;
 use App\Models\Certificate;
 use App\Models\TestResult;
 use Illuminate\Http\Request;
@@ -46,6 +47,13 @@ class CertificateController extends Controller
             "issue_date" => now(),
             "expiry_date" => now()->addMonths(6),
         ]);
+
+        AuditLog::record('certificate.decision', $certificate, [], [
+            'status' => $validated['status'],
+            'patient_id' => $testResult->patient_id,
+            'reason' => $validated['reason'] ?? null,
+        ]);
+
         $testResult->update(["status" => "reviewed"]);
         if ($medicalCase) {
             $medicalCase->update([
@@ -70,6 +78,8 @@ class CertificateController extends Controller
         abort_unless($isOwner || $isClinicStaff, 403, 'You do not have permission to download this certificate.');
         abort_if(empty($certificate->pdf_path), 404, 'Certificate PDF is not ready yet.');
 
+        AuditLog::record('certificate.download', $certificate);
+
         return Storage::disk('public')->download($certificate->pdf_path, $certificate->certificate_number . '.pdf');
     }
 
@@ -79,11 +89,18 @@ class CertificateController extends Controller
             'revocation_reason' => 'required|string|min:5',
         ]);
 
+        $oldStatus = $certificate->lifecycle_status;
+
         $certificate->update([
             'lifecycle_status' => 'revoked',
             'revocation_reason' => $validated['revocation_reason'],
             'revoked_at' => now(),
         ]);
+
+        AuditLog::record('certificate.revoke', $certificate,
+            ['lifecycle_status' => $oldStatus],
+            ['lifecycle_status' => 'revoked', 'reason' => $validated['revocation_reason']]
+        );
 
         return redirect()->route('certificates.index')
             ->with('success', "Certificate {$certificate->certificate_number} has been revoked.");
