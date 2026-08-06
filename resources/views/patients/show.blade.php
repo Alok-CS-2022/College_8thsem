@@ -27,6 +27,63 @@
                     <div class="col-span-2"><dt class="text-gray-500">Address</dt><dd>{{ $patient->address }}</dd></div>
                 </dl>
             </div>
+
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                <h3 class="font-semibold text-lg mb-4">Documents</h3>
+                <div class="space-y-2 mb-4">
+                    @forelse ($patient->documents as $doc)
+                        <div class="flex items-center justify-between text-sm border rounded p-2">
+                            <div>
+                                <span class="font-medium">{{ $doc->document_type }}</span>
+                                <span class="text-gray-500">— {{ $doc->file_name }} (v{{ $doc->version }})</span>
+                                <span @class([
+                                    'ml-2 px-2 py-0.5 rounded text-xs',
+                                    'bg-yellow-100 text-yellow-800' => $doc->verification_status === 'pending',
+                                    'bg-green-100 text-green-800' => $doc->verification_status === 'verified',
+                                    'bg-red-100 text-red-800' => $doc->verification_status === 'rejected',
+                                ])>{{ $doc->verification_status }}</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <a href="{{ route('documents.download', $doc) }}" class="text-indigo-600 text-xs hover:underline">Download</a>
+                                @if($doc->verification_status === 'pending')
+                                    <form method="POST" action="{{ route('documents.verify', $doc) }}" class="inline">
+                                        @csrf @method('PATCH')
+                                        <input type="hidden" name="verification_status" value="verified">
+                                        <button class="text-green-600 text-xs hover:underline">Verify</button>
+                                    </form>
+                                    <form method="POST" action="{{ route('documents.verify', $doc) }}" class="inline">
+                                        @csrf @method('PATCH')
+                                        <input type="hidden" name="verification_status" value="rejected">
+                                        <button class="text-red-600 text-xs hover:underline">Reject</button>
+                                    </form>
+                                @endif
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-sm text-gray-400">No documents uploaded yet.</p>
+                    @endforelse
+                </div>
+                <form method="POST" action="{{ route('documents.store') }}" enctype="multipart/form-data" class="flex gap-2 items-end flex-wrap">
+                    @csrf
+                    <input type="hidden" name="documentable_type" value="patient">
+                    <input type="hidden" name="documentable_id" value="{{ $patient->id }}">
+                    <div>
+                        <label class="block text-xs text-gray-500">Document Type</label>
+                        <select name="document_type" class="rounded border-gray-300 text-sm" required>
+                            <option value="passport">Passport</option>
+                            <option value="national_id">National ID</option>
+                            <option value="lab_report">Lab Report</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">File</label>
+                        <input type="file" name="file" class="text-sm" required>
+                    </div>
+                    <button type="submit" class="px-3 py-1.5 bg-indigo-600 text-white rounded text-xs hover:bg-indigo-700">Upload</button>
+                </form>
+            </div>
+
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <h3 class="font-semibold text-lg mb-4">Timeline</h3>
                 <ul class="space-y-3">

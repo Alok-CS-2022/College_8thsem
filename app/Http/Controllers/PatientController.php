@@ -53,7 +53,7 @@ class PatientController extends Controller
 
     public function show(Patient $patient)
     {
-        $patient->load(['appointments.testResult', 'appointments.medicalCase.notes.user', 'certificates']);
+        $patient->load(['appointments.testResult', 'appointments.medicalCase.notes.user', 'certificates', 'documents.uploadedBy']);
 
         $events = collect();
         $events->push(['label' => 'Patient registered', 'date' => $patient->created_at]);

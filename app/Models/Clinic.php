@@ -33,6 +33,11 @@ class Clinic extends Model
         return $this->hasMany(Patient::class);
     }
 
+    public function documents()
+    {
+        return $this->morphMany(Document::class, 'documentable');
+    }
+
     public function isActive(): bool
     {
         return $this->status === 'active';
