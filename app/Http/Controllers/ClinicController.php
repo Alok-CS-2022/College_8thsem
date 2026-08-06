@@ -15,6 +15,13 @@ class ClinicController extends Controller
         return view('clinics.index', compact('clinics'));
     }
 
+    public function show(Clinic $clinic)
+    {
+        $clinic->load('documents.uploadedBy', 'users');
+
+        return view('clinics.show', compact('clinic'));
+    }
+
     public function updateStatus(Request $request, Clinic $clinic)
     {
         $request->validate([

@@ -7,6 +7,7 @@ use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CertificateVerificationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ClinicController;
+use App\Http\Controllers\ClinicApplicationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MedicalCaseNoteController;
 use App\Http\Controllers\AuditLogController;
@@ -18,6 +19,10 @@ Route::get('/', function () {
 });
 Route::get('/certificates/verify/{code}', [CertificateVerificationController::class, 'show'])
     ->name('certificates.verify');
+
+Route::get('/clinics/apply', [ClinicApplicationController::class, 'create'])->name('clinics.apply');
+Route::post('/clinics/apply', [ClinicApplicationController::class, 'store'])->name('clinics.apply.store');
+
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
@@ -25,13 +30,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::get('/certificates/{certificate}/download', [CertificateController::class, 'download'])
-        ->name('certificates.download');
 
     Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store');
     Route::get('/documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
     Route::patch('/documents/{document}/verify', [DocumentController::class, 'verify'])->name('documents.verify');
     Route::delete('/documents/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
+
+    Route::get('/certificates/{certificate}/download', [CertificateController::class, 'download'])
+        ->name('certificates.download');
 
     Route::middleware('permission:patient.view,patient.edit')->group(function () {
         Route::resource('patients', PatientController::class)->only(['index', 'create', 'store', 'show']);
@@ -58,6 +64,7 @@ Route::middleware('auth')->group(function () {
     });
     Route::middleware('permission:clinic.approve')->group(function () {
         Route::get('/clinics', [ClinicController::class, 'index'])->name('clinics.index');
+        Route::get('/clinics/{clinic}', [ClinicController::class, 'show'])->name('clinics.show');
         Route::patch('/clinics/{clinic}/status', [ClinicController::class, 'updateStatus'])->name('clinics.status');
     });
 });

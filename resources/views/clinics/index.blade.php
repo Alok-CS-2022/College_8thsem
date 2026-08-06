@@ -17,6 +17,7 @@
                         <th>License Expiry</th>
                         <th>Status</th>
                         <th>Change Status</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -46,6 +47,9 @@
                                     </select>
                                     <button type="submit" class="text-xs bg-gray-800 text-white px-2 py-1 rounded">Save</button>
                                 </form>
+                            </td>
+                            <td>
+                                <a href="{{ route('clinics.show', $clinic) }}" class="text-indigo-600 text-xs hover:underline">View</a>
                             </td>
                         </tr>
                     @endforeach
