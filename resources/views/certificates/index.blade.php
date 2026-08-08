@@ -61,7 +61,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="px-4 py-8 text-center text-ink/40 text-sm">No results awaiting review.</td></tr>
+                            <tr><td colspan="6"><x-empty-state message="No results awaiting review." /></td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -140,7 +140,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="7" class="px-4 py-8 text-center text-ink/40 text-sm">No certificates issued yet.</td></tr>
+                            <tr><td colspan="7"><x-empty-state message="No certificates issued yet." /></td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -148,3 +148,4 @@
         </div>
     </div>
 </x-app-layout>
+

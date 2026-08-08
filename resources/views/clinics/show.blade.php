@@ -52,7 +52,7 @@
                             </div>
                         </div>
                     @empty
-                        <p class="text-sm text-ink/40">No documents submitted yet.</p>
+                        <x-empty-state message="No documents submitted yet." />
                     @endforelse
                 </div>
                 <form method="POST" action="{{ route("documents.store") }}" enctype="multipart/form-data" class="flex gap-3 items-end flex-wrap border-t border-line pt-4">
@@ -92,3 +92,4 @@
         </div>
     </div>
 </x-app-layout>
+

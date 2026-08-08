@@ -51,7 +51,7 @@
                             <td class="text-xs text-ink/40 font-mono">{{ $log->ip_address }}</td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="py-8 text-center text-ink/40 text-sm">No audit records yet.</td></tr>
+                        <tr><td colspan="6"><x-empty-state message="No audit records yet." /></td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -62,3 +62,4 @@
         </div>
     </div>
 </x-app-layout>
+

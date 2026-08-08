@@ -46,7 +46,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="px-4 py-8 text-center text-ink/40 text-sm">No appointments booked yet.</td></tr>
+                            <tr><td colspan="6"><x-empty-state message="No appointments booked yet." /></td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -54,3 +54,4 @@
         </div>
     </div>
 </x-app-layout>
+

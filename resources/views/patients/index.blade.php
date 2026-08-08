@@ -45,7 +45,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="px-4 py-8 text-center text-ink/40 text-sm">No patients found.</td></tr>
+                            <tr><td colspan="5"><x-empty-state message="No patients found." /></td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -53,3 +53,4 @@
         </div>
     </div>
 </x-app-layout>
+

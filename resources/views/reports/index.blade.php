@@ -37,7 +37,7 @@
                     @forelse ($monthly as $row)
                         <tr><td class="py-2">{{ $row->month }}</td><td>{{ $row->total }}</td></tr>
                     @empty
-                        <tr><td colspan="2" class="py-6 text-center text-ink/40">No data yet.</td></tr>
+                        <tr><td colspan="2"><x-empty-state message="No data yet." /></td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -51,3 +51,4 @@
         </div>
     </div>
 </x-app-layout>
+
