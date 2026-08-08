@@ -1,45 +1,50 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Test Results — Lab / X-Ray</h2>
+        <p class="text-xs font-semibold text-primary-600 uppercase tracking-widest mb-1">Laboratory</p>
+        <h2 class="font-serif text-2xl font-semibold text-ink">Test Results — Lab / X-Ray</h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-10">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white border border-line rounded-xl p-6">
 
                 @if (session("success"))
-                    <div class="mb-4 p-4 bg-green-100 text-green-800 rounded">{{ session("success") }}</div>
+                    <div class="mb-4 p-3 bg-status-fit-bg text-status-fit rounded-lg text-sm">{{ session("success") }}</div>
                 @endif
 
-                <table class="min-w-full divide-y divide-gray-200">
+                <table class="min-w-full">
                     <thead>
-                        <tr>
-                            <th class="px-4 py-2 text-left">Token</th>
-                            <th class="px-4 py-2 text-left">Patient</th>
-                            <th class="px-4 py-2 text-left">Appointment Status</th>
-                            <th class="px-4 py-2 text-left">Test Result Status</th>
-                            <th class="px-4 py-2 text-left">Action</th>
+                        <tr class="border-b border-line">
+                            <th class="px-4 py-2 text-left text-xs uppercase tracking-wide text-ink/50">Token</th>
+                            <th class="px-4 py-2 text-left text-xs uppercase tracking-wide text-ink/50">Patient</th>
+                            <th class="px-4 py-2 text-left text-xs uppercase tracking-wide text-ink/50">Appointment Status</th>
+                            <th class="px-4 py-2 text-left text-xs uppercase tracking-wide text-ink/50">Test Result Status</th>
+                            <th class="px-4 py-2 text-left text-xs uppercase tracking-wide text-ink/50">Action</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200">
+                    <tbody class="divide-y divide-line">
                         @forelse ($appointments as $appt)
-                            <tr>
-                                <td class="px-4 py-2">{{ $appt->queue_token }}</td>
-                                <td class="px-4 py-2">{{ $appt->patient->full_name }}</td>
-                                <td class="px-4 py-2">
-                                    <span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-800">{{ ucfirst($appt->status) }}</span>
+                            <tr class="hover:bg-paper-2/50 transition">
+                                <td class="px-4 py-3 font-mono text-sm text-ink/70">{{ $appt->queue_token }}</td>
+                                <td class="px-4 py-3 text-sm font-medium">{{ $appt->patient->full_name }}</td>
+                                <td class="px-4 py-3">
+                                    <x-status-badge :status="$appt->status" />
                                 </td>
-                                <td class="px-4 py-2">
-                                    {{ $appt->testResult ? ucfirst(str_replace("_", " ", $appt->testResult->status)) : "Not entered" }}
+                                <td class="px-4 py-3">
+                                    @if ($appt->testResult)
+                                        <x-status-badge :status="$appt->testResult->status" />
+                                    @else
+                                        <span class="text-xs text-ink/40">Not entered</span>
+                                    @endif
                                 </td>
-                                <td class="px-4 py-2">
-                                    <a href="{{ route("test-results.create", $appt->id) }}" class="text-indigo-600 hover:underline">
+                                <td class="px-4 py-3">
+                                    <a href="{{ route("test-results.create", $appt->id) }}" class="text-primary-600 hover:underline text-sm">
                                         {{ $appt->testResult ? "Edit Results" : "Enter Results" }}
                                     </a>
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="px-4 py-4 text-gray-500">No appointments yet.</td></tr>
+                            <tr><td colspan="5" class="px-4 py-8 text-center text-ink/40 text-sm">No appointments yet.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
