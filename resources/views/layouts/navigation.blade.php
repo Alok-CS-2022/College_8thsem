@@ -27,6 +27,7 @@
                     @if ($user->hasPermission('medical.review'))
                         <x-nav-link :href="route('certificates.index')" :active="request()->routeIs('certificates.*')">Certificates</x-nav-link>
                     @endif
+                    <x-nav-link :href="route('reports.index')" :active="request()->routeIs('reports.*')">Reports</x-nav-link>
                     @if ($user->hasPermission('user.manage'))
                         <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">Users</x-nav-link>
                         <x-nav-link :href="route('roles.index')" :active="request()->routeIs('roles.*')">Roles</x-nav-link>
@@ -92,6 +93,7 @@
             @if ($user->hasPermission('medical.review'))
                 <x-responsive-nav-link :href="route('certificates.index')">Certificates</x-responsive-nav-link>
             @endif
+            <x-responsive-nav-link :href="route('reports.index')">Reports</x-responsive-nav-link>
             @if ($user->hasPermission('user.manage'))
                 <x-responsive-nav-link :href="route('users.index')">Users</x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('roles.index')">Roles</x-responsive-nav-link>

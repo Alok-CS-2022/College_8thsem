@@ -13,6 +13,7 @@ use App\Http\Controllers\MedicalCaseNoteController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
@@ -38,6 +39,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/certificates/{certificate}/download', [CertificateController::class, 'download'])
         ->name('certificates.download');
+
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/certificates/export', [ReportController::class, 'exportCertificates'])->name('reports.certificates.export');
 
     Route::middleware('permission:patient.view,patient.edit')->group(function () {
         Route::resource('patients', PatientController::class)->only(['index', 'create', 'store', 'show']);
