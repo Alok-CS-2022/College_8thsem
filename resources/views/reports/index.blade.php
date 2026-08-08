@@ -29,6 +29,7 @@
 
         <div class="bg-white border border-line rounded-xl p-6 mb-6">
             <h3 class="font-serif font-semibold text-lg mb-4 text-ink">Appointments by Month</h3>
+            <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead>
                     <tr class="border-b border-line"><th class="py-2 text-xs uppercase tracking-wide text-ink/50">Month</th><th class="text-xs uppercase tracking-wide text-ink/50">Total</th></tr>
@@ -40,7 +41,7 @@
                         <tr><td colspan="2"><x-empty-state message="No data yet." /></td></tr>
                     @endforelse
                 </tbody>
-            </table>
+            </table></div>
         </div>
 
         <div class="bg-white border border-line rounded-xl p-6">

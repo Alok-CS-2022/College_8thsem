@@ -8,6 +8,7 @@
             <div class="mb-4 p-3 bg-status-fit-bg text-status-fit rounded-lg text-sm">{{ session('success') }}</div>
         @endif
         <div class="bg-white border border-line rounded-xl p-6">
+            <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead>
                     <tr class="border-b border-line">
@@ -42,7 +43,7 @@
                         </tr>
                     @endforeach
                 </tbody>
-            </table>
+            </table></div>
         </div>
     </div>
 </x-app-layout>

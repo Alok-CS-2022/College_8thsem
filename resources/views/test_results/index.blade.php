@@ -12,6 +12,8 @@
                     <div class="mb-4 p-3 bg-status-fit-bg text-status-fit rounded-lg text-sm">{{ session("success") }}</div>
                 @endif
 
+                <div class="overflow-x-auto">
+
                 <table class="min-w-full">
                     <thead>
                         <tr class="border-b border-line">
@@ -47,7 +49,7 @@
                             <tr><td colspan="5"><x-empty-state message="No appointments yet." /></td></tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
     </div>

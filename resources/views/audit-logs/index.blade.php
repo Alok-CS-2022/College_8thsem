@@ -18,6 +18,7 @@
         </form>
 
         <div class="bg-white border border-line rounded-xl p-6">
+            <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead>
                     <tr class="border-b border-line">
@@ -54,7 +55,7 @@
                         <tr><td colspan="6"><x-empty-state message="No audit records yet." /></td></tr>
                     @endforelse
                 </tbody>
-            </table>
+            </table></div>
         </div>
 
         <div class="mt-4">

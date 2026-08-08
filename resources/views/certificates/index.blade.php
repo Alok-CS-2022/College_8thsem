@@ -23,6 +23,7 @@
 
             <div class="bg-white border border-line rounded-xl p-6">
                 <h3 class="font-serif font-semibold text-lg mb-4 text-ink">Pending Doctor Review</h3>
+                <div class="overflow-x-auto">
                 <table class="min-w-full">
                     <thead>
                         <tr class="border-b border-line">
@@ -64,11 +65,12 @@
                             <tr><td colspan="6"><x-empty-state message="No results awaiting review." /></td></tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
 
             <div class="bg-white border border-line rounded-xl p-6">
                 <h3 class="font-serif font-semibold text-lg mb-4 text-ink">Issued Certificates</h3>
+                <div class="overflow-x-auto">
                 <table class="min-w-full">
                     <thead>
                         <tr class="border-b border-line">
@@ -143,7 +145,7 @@
                             <tr><td colspan="7"><x-empty-state message="No certificates issued yet." /></td></tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
     </div>

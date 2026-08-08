@@ -21,6 +21,7 @@
                         @endif
                     </form>
                 </div>
+                <div class="overflow-x-auto">
                 <table class="min-w-full">
                     <thead>
                         <tr class="border-b border-line">
@@ -48,7 +49,7 @@
                             <tr><td colspan="5"><x-empty-state message="No patients found." /></td></tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
     </div>

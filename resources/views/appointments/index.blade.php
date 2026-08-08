@@ -12,6 +12,7 @@
                 <a href="{{ route("patients.index") }}" class="inline-flex items-center mb-5 px-5 py-2.5 bg-primary-600 text-white rounded-lg text-sm font-semibold hover:bg-primary-700 transition">
                     Register Patient First
                 </a>
+                <div class="overflow-x-auto">
                 <table class="min-w-full">
                     <thead>
                         <tr class="border-b border-line">
@@ -49,7 +50,7 @@
                             <tr><td colspan="6"><x-empty-state message="No appointments booked yet." /></td></tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
     </div>
