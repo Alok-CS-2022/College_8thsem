@@ -99,11 +99,43 @@
                                         <span class="text-xs text-ink/30">{{ $cert->status === 'fit' ? 'Generating...' : 'N/A' }}</span>
                                     @endif
                                     @if ($cert->lifecycle_status !== 'revoked')
-                                        <form method="POST" action="{{ route('certificates.revoke', $cert) }}" class="inline" onsubmit="return confirm('Revoke this certificate?') && (this.reason.value = prompt('Revocation reason:'));">
-                                            @csrf
-                                            <input type="hidden" name="revocation_reason" value="">
-                                            <button type="submit" class="text-status-unfit underline text-xs">Revoke</button>
-                                        </form>
+                                        <button
+                                            type="button"
+                                            x-data=""
+                                            x-on:click="$dispatch('open-modal', 'revoke-certificate-{{ $cert->id }}')"
+                                            class="text-status-unfit underline text-xs"
+                                        >Revoke</button>
+
+                                        <x-modal name="revoke-certificate-{{ $cert->id }}" focusable>
+                                            <form method="POST" action="{{ route('certificates.revoke', $cert) }}" class="p-6">
+                                                @csrf
+                                                <h2 class="font-serif text-lg font-semibold text-ink">
+                                                    Revoke Certificate {{ $cert->certificate_number ?? '' }}?
+                                                </h2>
+                                                <p class="mt-1 text-sm text-ink/60">
+                                                    This will mark the certificate as revoked. This action is logged and cannot be undone.
+                                                </p>
+                                                <div class="mt-4">
+                                                    <x-input-label for="revocation_reason_{{ $cert->id }}" value="Revocation Reason" />
+                                                    <textarea
+                                                        id="revocation_reason_{{ $cert->id }}"
+                                                        name="revocation_reason"
+                                                        rows="3"
+                                                        required
+                                                        class="mt-1 block w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4"
+                                                        placeholder="Explain why this certificate is being revoked"
+                                                    ></textarea>
+                                                </div>
+                                                <div class="mt-6 flex justify-end gap-3">
+                                                    <x-secondary-button type="button" x-on:click="$dispatch('close')">
+                                                        Cancel
+                                                    </x-secondary-button>
+                                                    <x-danger-button type="submit">
+                                                        Revoke Certificate
+                                                    </x-danger-button>
+                                                </div>
+                                            </form>
+                                        </x-modal>
                                     @endif
                                 </td>
                             </tr>
