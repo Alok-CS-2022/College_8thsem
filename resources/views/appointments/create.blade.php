@@ -1,18 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Book Appointment</h2>
+        <p class="text-xs font-semibold text-primary-600 uppercase tracking-widest mb-1">Scheduling</p>
+        <h2 class="font-serif text-2xl font-semibold text-ink">Book Appointment</h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-10">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white border border-line rounded-xl p-6">
 
                 @if (session("success"))
-                    <div class="mb-4 p-4 bg-green-100 text-green-800 rounded">{{ session("success") }}</div>
+                    <div class="mb-4 p-3 bg-status-fit-bg text-status-fit rounded-lg text-sm">{{ session("success") }}</div>
                 @endif
 
                 @if ($errors->any())
-                    <div class="mb-4 p-4 bg-red-100 text-red-800 rounded">
+                    <div class="mb-4 p-3 bg-status-unfit-bg text-status-unfit rounded-lg text-sm">
                         <ul>
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -25,8 +26,8 @@
                     @csrf
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Patient</label>
-                        <select name="patient_id" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Patient" />
+                        <select name="patient_id" class="w-full rounded-lg border-line bg-white text-ink focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4 transition" required>
                             <option value="">-- Select Patient --</option>
                             @foreach ($patients as $patient)
                                 <option value="{{ $patient->id }}" {{ (string) $selectedPatientId === (string) $patient->id ? "selected" : "" }}>
@@ -37,18 +38,16 @@
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Appointment Date</label>
-                        <input type="date" name="appointment_date" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Appointment Date" />
+                        <x-text-input type="date" name="appointment_date" required />
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Appointment Time</label>
-                        <input type="time" name="appointment_time" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Appointment Time" />
+                        <x-text-input type="time" name="appointment_time" required />
                     </div>
 
-                    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
-                        Book Appointment
-                    </button>
+                    <x-primary-button>Book Appointment</x-primary-button>
                 </form>
             </div>
         </div>

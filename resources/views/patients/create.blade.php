@@ -1,14 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Register Patient</h2>
+        <p class="text-xs font-semibold text-primary-600 uppercase tracking-widest mb-1">Registry</p>
+        <h2 class="font-serif text-2xl font-semibold text-ink">Register Patient</h2>
     </x-slot>
-
-    <div class="py-12">
+    <div class="py-10">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-
+            <div class="bg-white border border-line rounded-xl p-6">
                 @if ($errors->any())
-                    <div class="mb-4 p-4 bg-red-100 text-red-800 rounded">
+                    <div class="mb-4 p-3 bg-status-unfit-bg text-status-unfit rounded-lg text-sm">
                         <ul>
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -16,57 +15,45 @@
                         </ul>
                     </div>
                 @endif
-
                 <form method="POST" action="{{ route("patients.store") }}" class="space-y-4">
                     @csrf
-
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Passport Number</label>
-                        <input type="text" name="passport_number" value="{{ old("passport_number") }}" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Passport Number" />
+                        <x-text-input type="text" name="passport_number" value="{{ old("passport_number") }}" required />
                     </div>
-
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Full Name</label>
-                        <input type="text" name="full_name" value="{{ old("full_name") }}" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Full Name" />
+                        <x-text-input type="text" name="full_name" value="{{ old("full_name") }}" required />
                     </div>
-
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Date of Birth</label>
-                        <input type="date" name="date_of_birth" value="{{ old("date_of_birth") }}" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Date of Birth" />
+                        <x-text-input type="date" name="date_of_birth" value="{{ old("date_of_birth") }}" required />
                     </div>
-
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Gender</label>
-                        <select name="gender" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Gender" />
+                        <select name="gender" class="w-full rounded-lg border-line bg-white text-ink focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4 transition" required>
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                             <option value="Other">Other</option>
                         </select>
                     </div>
-
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Address</label>
-                        <input type="text" name="address" value="{{ old("address") }}" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Address" />
+                        <x-text-input type="text" name="address" value="{{ old("address") }}" required />
                     </div>
-
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Phone</label>
-                        <input type="text" name="phone" value="{{ old("phone") }}" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Phone" />
+                        <x-text-input type="text" name="phone" value="{{ old("phone") }}" required />
                     </div>
-
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Destination Country</label>
-                        <input type="text" name="destination_country" value="{{ old("destination_country") }}" class="mt-1 block w-full rounded border-gray-300" required>
+                        <x-input-label value="Destination Country" />
+                        <x-text-input type="text" name="destination_country" value="{{ old("destination_country") }}" required />
                     </div>
-
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Manpower Agency (optional)</label>
-                        <input type="text" name="manpower_agency" value="{{ old("manpower_agency") }}" class="mt-1 block w-full rounded border-gray-300">
+                        <x-input-label value="Manpower Agency (optional)" />
+                        <x-text-input type="text" name="manpower_agency" value="{{ old("manpower_agency") }}" />
                     </div>
-
-                    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
-                        Register & Continue to Appointment
-                    </button>
+                    <x-primary-button>Register & Continue to Appointment</x-primary-button>
                 </form>
             </div>
         </div>
