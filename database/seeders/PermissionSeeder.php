@@ -37,6 +37,7 @@ class PermissionSeeder extends Seeder
                 'patient.edit',
                 'appointment.manage',
                 'user.manage',
+                'audit.view',
             ],
 
             'Doctor' => [
@@ -62,6 +63,10 @@ class PermissionSeeder extends Seeder
 
             'Patient' => [
                 'certificate.view',
+            ],
+            'Auditor' => [
+                'audit.view',
+                'report.export',
             ],
         ];
 

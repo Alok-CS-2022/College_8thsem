@@ -62,10 +62,13 @@ Route::middleware('auth')->group(function () {
     Route::middleware('permission:user.manage')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])->name('users.status');
-        Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
         Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
         Route::patch('/roles/{role}/permissions', [RoleController::class, 'updatePermissions'])->name('roles.permissions');
     });
+    Route::middleware('permission:audit.view')->group(function () {
+        Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+    });
+
     Route::middleware('permission:clinic.approve')->group(function () {
         Route::get('/clinics', [ClinicController::class, 'index'])->name('clinics.index');
         Route::get('/clinics/{clinic}', [ClinicController::class, 'show'])->name('clinics.show');

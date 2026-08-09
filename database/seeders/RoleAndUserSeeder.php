@@ -13,7 +13,7 @@ class RoleAndUserSeeder extends Seeder
     {
         $roles = [
             "Super Admin", "Clinic Admin", "Doctor",
-            "Lab Technician", "X-Ray Technician", "Manpower Agency", "Patient",
+            "Lab Technician", "X-Ray Technician", "Manpower Agency", "Patient", "Auditor",
         ];
 
         foreach ($roles as $roleName) {
