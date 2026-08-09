@@ -63,6 +63,7 @@ class PermissionSeeder extends Seeder
 
             'Patient' => [
                 'certificate.view',
+                'patient.edit',
             ],
             'Auditor' => [
                 'audit.view',

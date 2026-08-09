@@ -46,6 +46,9 @@ class PatientController extends Controller
             "manpower_agency" => "nullable|string",
         ]);
         $validated['clinic_id'] = $request->user()->clinic_id;
+        if ($request->user()->role && $request->user()->role->name === 'Patient') {
+            $validated['user_id'] = $request->user()->id;
+        }
         $patient = Patient::create($validated);
         return redirect()->route("appointments.create", ["patient" => $patient->id])
             ->with("success", "Patient registered. Now book an appointment.");

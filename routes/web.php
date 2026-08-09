@@ -45,9 +45,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports/certificates/export', [ReportController::class, 'exportCertificates'])->name('reports.certificates.export');
     Route::get('/reports/export/pdf', [ReportController::class, 'exportPdf'])->name('reports.export.pdf');
 
+    Route::middleware('permission:patient.edit')->group(function () {
+        Route::resource('patients', PatientController::class)->only(['create', 'store']);
+        Route::resource('appointments', AppointmentController::class)->only(['create', 'store']);
+    });
     Route::middleware('permission:patient.view,patient.edit')->group(function () {
-        Route::resource('patients', PatientController::class)->only(['index', 'create', 'store', 'show']);
-        Route::resource('appointments', AppointmentController::class)->only(['index', 'create', 'store']);
+        Route::resource('patients', PatientController::class)->only(['index', 'show']);
+        Route::get('/appointments', [AppointmentController::class, 'index'])->name('appointments.index');
         Route::patch('/appointments/{appointment}/check-in', [AppointmentController::class, 'checkIn'])->name('appointments.check-in');
         Route::post('/medical-cases/{medicalCase}/notes', [MedicalCaseNoteController::class, 'store'])->name('medical-case-notes.store');
     });

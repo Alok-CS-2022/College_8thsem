@@ -19,8 +19,13 @@ class AppointmentController extends Controller
     }
     public function create(Request $request)
     {
-        $clinicId = $request->user()->clinic_id;
-        $patients = Patient::when($clinicId, fn ($q) => $q->where('clinic_id', $clinicId))->get();
+        $user = $request->user();
+        if ($user->role && $user->role->name === 'Patient') {
+            $patients = $user->patient ? collect([$user->patient]) : collect();
+        } else {
+            $clinicId = $user->clinic_id;
+            $patients = Patient::when($clinicId, fn ($q) => $q->where('clinic_id', $clinicId))->get();
+        }
         $selectedPatientId = $request->query("patient");
         return view("appointments.create", compact("patients", "selectedPatientId"));
     }
