@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+ï»¿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>FEMEMS — Foreign Employment Medical Examination Management System</title>
+    <title>FEMEMS - Foreign Employment Medical Examination Management System</title>
     @vite("resources/css/app.css")
 </head>
 <body class="bg-paper font-sans text-ink">
@@ -36,10 +36,13 @@
                 </h1>
                 <p class="text-ink/60 text-base leading-relaxed mb-8 max-w-md">
                     FEMEMS coordinates patient intake, lab testing, doctor review, and certificate
-                    issuance for migrant worker medical examinations — with a verifiable digital
+                    issuance for migrant worker medical examinations, with a verifiable digital
                     record at every step.
                 </p>
                 <div class="flex flex-wrap gap-3">
+                    <a href="{{ route('register') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg text-sm font-medium transition">
+                        Register as Patient
+                    </a>
                     <a href="{{ route('login') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg text-sm font-medium transition">
                         Staff Login
                     </a>
@@ -91,7 +94,7 @@
                 </div>
                 <div>
                     <p class="font-serif text-lg font-semibold text-ink mb-2">Full audit trail</p>
-                    <p class="text-sm text-ink/60 leading-relaxed">Every decision, document, and status change is logged — immutable, filterable, and available to authorized staff.</p>
+                    <p class="text-sm text-ink/60 leading-relaxed">Every decision, document, and status change is logged, immutable, filterable, and available to authorized staff.</p>
                 </div>
                 <div>
                     <p class="font-serif text-lg font-semibold text-ink mb-2">Clinic onboarding</p>
@@ -103,7 +106,7 @@
 
     <footer class="border-t border-line">
         <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink/40">
-            <p>&copy; {{ date('Y') }} FEMEMS — Foreign Employment Medical Examination Management System</p>
+            <p>&copy; {{ date('Y') }} FEMEMS - Foreign Employment Medical Examination Management System</p>
             <p>Have a certificate to verify? Use the QR code printed on it, or the link provided with it.</p>
         </div>
     </footer>
