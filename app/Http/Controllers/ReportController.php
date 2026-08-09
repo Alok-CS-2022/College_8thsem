@@ -7,6 +7,7 @@ use App\Models\Certificate;
 use App\Models\Patient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ReportController extends Controller
 {
@@ -14,6 +15,13 @@ class ReportController extends Controller
     {
         $clinicId = $request->user()->clinic_id;
 
+        [$stats, $monthly] = $this->buildReportData($clinicId);
+
+        return view('reports.index', compact('stats', 'monthly'));
+    }
+
+    protected function buildReportData(?int $clinicId): array
+    {
         $stats = [
             'total_patients' => Patient::when($clinicId, fn ($q) => $q->where('clinic_id', $clinicId))->count(),
             'total_appointments' => Appointment::when($clinicId, fn ($q) => $q->whereHas('patient', fn ($p) => $p->where('clinic_id', $clinicId)))->count(),
@@ -28,7 +36,7 @@ class ReportController extends Controller
             ->orderBy('month')
             ->get();
 
-        return view('reports.index', compact('stats', 'monthly'));
+        return [$stats, $monthly];
     }
 
     public function exportCertificates(Request $request)
@@ -67,5 +75,18 @@ class ReportController extends Controller
         };
 
         return response()->stream($callback, 200, $headers);
+    }
+
+    public function exportPdf(Request $request)
+    {
+        $clinicId = $request->user()->clinic_id;
+
+        [$stats, $monthly] = $this->buildReportData($clinicId);
+
+        AuditLog::record('report.export', null, [], ['type' => 'summary_pdf']);
+
+        $pdf = Pdf::loadView('reports.pdf', compact('stats', 'monthly'));
+
+        return $pdf->download('fememis_report_' . now()->format('Y-m-d') . '.pdf');
     }
 }

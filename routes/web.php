@@ -42,6 +42,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/certificates/export', [ReportController::class, 'exportCertificates'])->name('reports.certificates.export');
+    Route::get('/reports/export/pdf', [ReportController::class, 'exportPdf'])->name('reports.export.pdf');
 
     Route::middleware('permission:patient.view,patient.edit')->group(function () {
         Route::resource('patients', PatientController::class)->only(['index', 'create', 'store', 'show']);

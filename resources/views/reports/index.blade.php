@@ -46,9 +46,14 @@
 
         <div class="bg-white border border-line rounded-xl p-6">
             <h3 class="font-serif font-semibold text-lg mb-4 text-ink">Export</h3>
-            <a href="{{ route('reports.certificates.export') }}" class="inline-flex items-center px-5 py-2.5 bg-primary-600 text-white rounded-lg text-sm font-semibold hover:bg-primary-700 transition">
-                Export Certificates (CSV)
-            </a>
+            <div class="flex gap-3 flex-wrap">
+                <a href="{{ route('reports.certificates.export') }}" class="inline-flex items-center px-5 py-2.5 bg-primary-600 text-white rounded-lg text-sm font-semibold hover:bg-primary-700 transition">
+                    Export Certificates (CSV)
+                </a>
+                <a href="{{ route('reports.export.pdf') }}" class="inline-flex items-center px-5 py-2.5 bg-white border border-primary-600 text-primary-600 rounded-lg text-sm font-semibold hover:bg-primary-50 transition">
+                    Export Summary (PDF)
+                </a>
+            </div>
         </div>
     </div>
 </x-app-layout>
