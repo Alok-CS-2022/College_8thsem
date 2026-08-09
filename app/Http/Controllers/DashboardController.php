@@ -14,6 +14,11 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
+
+        if ($user->role && $user->role->name === "Patient") {
+            return $this->patientDashboard($user);
+        }
+
         $clinicId = $user->clinic_id;
         $clinic = $user->clinic;
 
@@ -44,6 +49,36 @@ class DashboardController extends Controller
         }
 
         return view('dashboard', compact('stats', 'pipeline', 'recentAppointments', 'clinic', 'health'));
+    }
+
+    protected function patientDashboard($user)
+    {
+        $patient = $user->patient;
+
+        if (!$patient) {
+            return view('dashboard-patient', [
+                'patient' => null,
+                'upcomingAppointments' => collect(),
+                'pastAppointments' => collect(),
+                'certificates' => collect(),
+                'latestCase' => null,
+            ]);
+        }
+
+        $upcomingAppointments = $patient->appointments()
+            ->whereIn('status', ['booked', 'checked_in'])
+            ->orderBy('appointment_date')
+            ->get();
+
+        $pastAppointments = $patient->appointments()
+            ->whereNotIn('status', ['booked', 'checked_in'])
+            ->latest('appointment_date')
+            ->take(5)
+            ->get();
+
+        $certificates = $patient->certificates()->latest()->get();
+
+        return view('dashboard-patient', compact('patient', 'upcomingAppointments', 'pastAppointments', 'certificates'));
     }
 
     protected function systemHealth(): array
