@@ -19,15 +19,15 @@
                     @csrf
                     <div>
                         <x-input-label value="Passport Number" />
-                        <x-text-input type="text" name="passport_number" value="{{ old("passport_number") }}" required />
+                        <x-text-input type="text" name="passport_number" value="{{ old('passport_number') }}" required />
                     </div>
                     <div>
                         <x-input-label value="Full Name" />
-                        <x-text-input type="text" name="full_name" value="{{ old("full_name") }}" required />
+                        <x-text-input type="text" name="full_name" value="{{ old('full_name') }}" required />
                     </div>
                     <div>
                         <x-input-label value="Date of Birth" />
-                        <x-text-input type="date" name="date_of_birth" value="{{ old("date_of_birth") }}" required />
+                        <x-text-input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}" required />
                     </div>
                     <div>
                         <x-input-label value="Gender" />
@@ -39,19 +39,19 @@
                     </div>
                     <div>
                         <x-input-label value="Address" />
-                        <x-text-input type="text" name="address" value="{{ old("address") }}" required />
+                        <x-text-input type="text" name="address" value="{{ old('address') }}" required />
                     </div>
                     <div>
                         <x-input-label value="Phone" />
-                        <x-text-input type="text" name="phone" value="{{ old("phone") }}" required />
+                        <x-text-input type="text" name="phone" value="{{ old('phone') }}" required />
                     </div>
                     <div>
                         <x-input-label value="Destination Country" />
-                        <x-text-input type="text" name="destination_country" value="{{ old("destination_country") }}" required />
+                        <x-text-input type="text" name="destination_country" value="{{ old('destination_country') }}" required />
                     </div>
                     <div>
                         <x-input-label value="Manpower Agency (optional)" />
-                        <x-text-input type="text" name="manpower_agency" value="{{ old("manpower_agency") }}" />
+                        <x-text-input type="text" name="manpower_agency" value="{{ old('manpower_agency') }}" />
                     </div>
                     <x-primary-button>Register & Continue to Appointment</x-primary-button>
                 </form>

@@ -22,32 +22,32 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <x-input-label value="CBC" />
-                            <x-text-input type="text" name="cbc" value="{{ old("cbc", $appointment->testResult->cbc ?? "Normal") }}" />
+                            <x-text-input type="text" name="cbc" value="{{ old('cbc', $appointment->testResult->cbc ?? 'Normal') }}" />
                         </div>
                         <div>
                             <x-input-label value="HBsAg" />
-                            <x-text-input type="text" name="hbsag" value="{{ old("hbsag", $appointment->testResult->hbsag ?? "Negative") }}" />
+                            <x-text-input type="text" name="hbsag" value="{{ old('hbsag', $appointment->testResult->hbsag ?? 'Negative') }}" />
                         </div>
                         <div>
                             <x-input-label value="VDRL" />
-                            <x-text-input type="text" name="vdrl" value="{{ old("vdrl", $appointment->testResult->vdrl ?? "Negative") }}" />
+                            <x-text-input type="text" name="vdrl" value="{{ old('vdrl', $appointment->testResult->vdrl ?? 'Negative') }}" />
                         </div>
                         <div>
                             <x-input-label value="HIV" />
-                            <x-text-input type="text" name="hiv" value="{{ old("hiv", $appointment->testResult->hiv ?? "Negative") }}" />
+                            <x-text-input type="text" name="hiv" value="{{ old('hiv', $appointment->testResult->hiv ?? 'Negative') }}" />
                         </div>
                         <div>
                             <x-input-label value="Blood Group" />
-                            <x-text-input type="text" name="blood_group" value="{{ old("blood_group", $appointment->testResult->blood_group ?? "") }}" />
+                            <x-text-input type="text" name="blood_group" value="{{ old('blood_group', $appointment->testResult->blood_group ?? '') }}" />
                         </div>
                         <div>
                             <x-input-label value="Urine Test" />
-                            <x-text-input type="text" name="urine_test" value="{{ old("urine_test", $appointment->testResult->urine_test ?? "Normal") }}" />
+                            <x-text-input type="text" name="urine_test" value="{{ old('urine_test', $appointment->testResult->urine_test ?? 'Normal') }}" />
                         </div>
                     </div>
                     <div>
                         <x-input-label value="X-Ray Findings" />
-                        <x-text-input type="text" name="xray_findings" value="{{ old("xray_findings", $appointment->testResult->xray_findings ?? "Clear") }}" />
+                        <x-text-input type="text" name="xray_findings" value="{{ old('xray_findings', $appointment->testResult->xray_findings ?? 'Clear') }}" />
                     </div>
                     <div>
                         <x-input-label value="Report Upload (PDF or Image)" />

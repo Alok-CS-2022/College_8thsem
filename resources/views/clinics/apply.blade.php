@@ -33,31 +33,31 @@
                     @csrf
                     <div>
                         <label class="block text-sm font-medium text-ink/70 mb-1">Clinic Name</label>
-                        <input type="text" name="name" value="{{ old("name") }}" required
+                        <input type="text" name="name" value="{{ old('name') }}" required
                             class="w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4">
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-ink/70 mb-1">Registration Number</label>
-                        <input type="text" name="registration_number" value="{{ old("registration_number") }}" required
+                        <input type="text" name="registration_number" value="{{ old('registration_number') }}" required
                             class="w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4">
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-ink/70 mb-1">Address</label>
-                        <input type="text" name="address" value="{{ old("address") }}" required
+                        <input type="text" name="address" value="{{ old('address') }}" required
                             class="w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-ink/70 mb-1">Contact Number</label>
-                            <input type="text" name="contact_number" value="{{ old("contact_number") }}" required
+                            <input type="text" name="contact_number" value="{{ old('contact_number') }}" required
                                 class="w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-ink/70 mb-1">Email</label>
-                            <input type="email" name="email" value="{{ old("email") }}" required
+                            <input type="email" name="email" value="{{ old('email') }}" required
                                 class="w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4">
                         </div>
                     </div>
@@ -65,12 +65,12 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-ink/70 mb-1">License Number</label>
-                            <input type="text" name="license_number" value="{{ old("license_number") }}" required
+                            <input type="text" name="license_number" value="{{ old('license_number') }}" required
                                 class="w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-ink/70 mb-1">License Expiry Date</label>
-                            <input type="date" name="license_expiry_date" value="{{ old("license_expiry_date") }}" required
+                            <input type="date" name="license_expiry_date" value="{{ old('license_expiry_date') }}" required
                                 class="w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4">
                         </div>
                     </div>
@@ -78,12 +78,12 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-ink/70 mb-1">Contact Person Name</label>
-                            <input type="text" name="contact_person_name" value="{{ old("contact_person_name") }}" required
+                            <input type="text" name="contact_person_name" value="{{ old('contact_person_name') }}" required
                                 class="w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-ink/70 mb-1">Contact Person Position</label>
-                            <input type="text" name="contact_person_position" value="{{ old("contact_person_position") }}" required
+                            <input type="text" name="contact_person_position" value="{{ old('contact_person_position') }}" required
                                 class="w-full rounded-lg border-line text-sm focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4">
                         </div>
                     </div>
