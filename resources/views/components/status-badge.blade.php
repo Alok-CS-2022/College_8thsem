@@ -5,7 +5,7 @@ $map = [
     "fit" => ["fit", "verified", "active", "approved"],
     "unfit" => ["unfit", "rejected", "revoked", "suspended"],
     "pending" => ["pending", "requires_review", "submitted", "under_review", "in_progress", "booked", "checked_in"],
-    "expired" => ["expired"],
+    "expired" => ["expired", "blocked", "deleted"],
 ];
 $variant = "expired";
 foreach ($map as $key => $values) {
