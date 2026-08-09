@@ -24,7 +24,14 @@ class PatientController extends Controller
         return view("patients.index", compact("patients", "search"));
     }
 
-    public function create() { return view("patients.create"); }
+    public function create(Request $request)
+    {
+        $clinics = collect();
+        if ($request->user()->role && $request->user()->role->name === 'Patient') {
+            $clinics = \App\Models\Clinic::whereIn('status', ['active', 'approved'])->orderBy('name')->get();
+        }
+        return view("patients.create", compact("clinics"));
+    }
 
     public function store(Request $request)
     {
@@ -35,6 +42,7 @@ class PatientController extends Controller
             ]);
         }
 
+        $isPatientSelf = $request->user()->role && $request->user()->role->name === 'Patient';
         $validated = $request->validate([
             "passport_number" => "required|string|unique:patients,passport_number",
             "full_name" => "required|string",
@@ -44,9 +52,12 @@ class PatientController extends Controller
             "phone" => "required|string",
             "destination_country" => "required|string",
             "manpower_agency" => "nullable|string",
+            "clinic_id" => $isPatientSelf ? "required|exists:clinics,id" : "nullable",
         ]);
-        $validated['clinic_id'] = $request->user()->clinic_id;
-        if ($request->user()->role && $request->user()->role->name === 'Patient') {
+        if (!$isPatientSelf) {
+            $validated['clinic_id'] = $request->user()->clinic_id;
+        }
+        if ($isPatientSelf) {
             $validated['user_id'] = $request->user()->id;
         }
         $patient = Patient::create($validated);

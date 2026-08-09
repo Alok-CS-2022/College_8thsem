@@ -45,6 +45,17 @@
                         <x-input-label value="Phone" />
                         <x-text-input type="text" name="phone" value="{{ old('phone') }}" required />
                     </div>
+                    @if ($clinics->isNotEmpty())
+                    <div>
+                        <x-input-label value="Clinic" />
+                        <select name="clinic_id" class="w-full rounded-lg border border-line bg-white text-ink focus:border-primary-600 focus:ring-primary-600/20 focus:ring-4 transition" required>
+                            <option value="">-- Select Clinic --</option>
+                            @foreach ($clinics as $clinic)
+                                <option value="{{ $clinic->id }}">{{ $clinic->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @endif
                     <div>
                         <x-input-label value="Destination Country" />
                         <x-text-input type="text" name="destination_country" value="{{ old('destination_country') }}" required />
