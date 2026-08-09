@@ -85,6 +85,38 @@
                 </table>
             </div>
 
+
+        @if ($health)
+            <div class="bg-white border border-line rounded-xl p-6 mt-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-serif font-semibold text-lg text-ink">System Health</h3>
+                    <span class="text-xs text-ink/40">Checked {{ $health['checked_at'] }}</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="flex items-center gap-3 border border-line rounded-lg p-4">
+                        <span class="w-3 h-3 rounded-full {{ $health['db_ok'] ? 'bg-status-fit' : 'bg-status-unfit' }}"></span>
+                        <div>
+                            <p class="text-sm font-semibold text-ink">Database Connection</p>
+                            <p class="text-xs text-ink/50">{{ $health['db_ok'] ? 'Healthy' : 'Unreachable' }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 border border-line rounded-lg p-4">
+                        <span class="w-3 h-3 rounded-full {{ $health['queued_jobs'] < 20 ? 'bg-status-fit' : 'bg-status-pending' }}"></span>
+                        <div>
+                            <p class="text-sm font-semibold text-ink">Queued Jobs</p>
+                            <p class="text-xs text-ink/50">{{ $health['queued_jobs'] }} pending</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 border border-line rounded-lg p-4">
+                        <span class="w-3 h-3 rounded-full {{ $health['failed_jobs'] == 0 ? 'bg-status-fit' : 'bg-status-unfit' }}"></span>
+                        <div>
+                            <p class="text-sm font-semibold text-ink">Failed Jobs</p>
+                            <p class="text-xs text-ink/50">{{ $health['failed_jobs'] }} failures</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
         </div>
     </div>
 </x-app-layout>

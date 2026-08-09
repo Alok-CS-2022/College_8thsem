@@ -7,6 +7,7 @@ use App\Models\Certificate;
 use App\Models\Patient;
 use App\Models\TestResult;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -37,6 +38,28 @@ class DashboardController extends Controller
 
         $recentAppointments = (clone $appointmentQuery)->with('patient')->latest()->take(5)->get();
 
-        return view('dashboard', compact('stats', 'pipeline', 'recentAppointments', 'clinic'));
+        $health = null;
+        if ($user->hasPermission('user.manage')) {
+            $health = $this->systemHealth();
+        }
+
+        return view('dashboard', compact('stats', 'pipeline', 'recentAppointments', 'clinic', 'health'));
+    }
+
+    protected function systemHealth(): array
+    {
+        $dbOk = true;
+        try {
+            DB::select('SELECT 1');
+        } catch (\Throwable $e) {
+            $dbOk = false;
+        }
+
+        return [
+            'db_ok' => $dbOk,
+            'queued_jobs' => DB::table('jobs')->count(),
+            'failed_jobs' => DB::table('failed_jobs')->count(),
+            'checked_at' => now()->format('g:i A'),
+        ];
     }
 }
